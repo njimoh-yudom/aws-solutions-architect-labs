@@ -43,6 +43,9 @@ A developer needs a test server reachable quickly without managing key files, an
 - Bare `aws s3 ls` (no bucket) -> `AccessDenied: s3:ListAllMyBuckets` - Expected. Role allows only ListBucket on `nexapay-reports-jimbo945839` + GetObject on `reports/*`, not ListAllMyBuckets.
 - `aws s3 ls s3://nexapay-website-jimbo945839/` -> AccessDenied - Expected, Role not allowed to see website bucket.
 
+
+- **Note on Auditor Role vs Cross-Account Auditor:** This Role is for NexaPay's own EC2 in the same account (Account 961341527302) to read S3 reports. It is distinct from the cross-account auditor flow in S3 Exercise 5, where an external auditor in another account assumes a Role in NexaPay's account from her laptop (no EC2). The policy name `NexaPay-Auditors-Reports-Only` is reused from IAM Exercise 4 because the permission (read reports only) is identical.
+
 ## 4. Key Concepts Verified
 
 - **Instance Connect IS SSH:** Uses SSH protocol on port 22 + public IP, but with a temporary key valid 60s to start connection. No .pem file to manage. Proves SSH path works.
