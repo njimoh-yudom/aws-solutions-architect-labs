@@ -1,0 +1,34 @@
+# my-aws-commands.txt - NexaPay AWS CLI Cheat Sheet
+# Account: 961341527302 | Region: us-east-1 | User: admin-jimbo
+# Updated: Dec 13, 2026 - EC2 Module Complete (Ex 2-8) + VPC Ex 1 Started
+
+# --- IDENTITY ---
+aws sts get-caller-identity
+aws --version
+
+# --- EC2 - INVESTIGATE (see also aws-investigation-playbook.md) ---
+aws ec2 describe-instances --filters Name=tag:Name,Values=nexapay-ex8-cli-test --query "Reservations[].Instances[].[InstanceId,State.Name,PublicIpAddress,PrivateIpAddress]" --output text
+aws ec2 describe-images --owners amazon --filters Name=name,Values="al2023-ami-2023*-x86_64" Name=state,Values=available --query "sort_by(Images, &CreationDate)[-1].[ImageId,Name]" --output text
+aws ec2 describe-security-groups --filters Name=group-name,Values=nexapay-ex4-ssh-sg --query "SecurityGroups[0].[GroupId,GroupName]" --output text
+aws ec2 describe-subnets --filters Name=availability-zone,Values=us-east-1a Name=default-for-az,Values=true --query "Subnets[0].[SubnetId,AvailabilityZone]" --output text
+
+# --- EC2 - DO (Ex 8 - CLI Launch / Terminate) ---
+aws ec2 run-instances --image-id ami-0f293769d5acd59b0 --instance-type t3.micro --key-name nexapay-ex4-ssh-key --security-group-ids sg-01261ff2fafa2dc4d --subnet-id subnet-0a9096389c3e54884 --iam-instance-profile Name=NexaPay-EC2-S3-Reports-ReadOnly --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=nexapay-ex8-cli-test}]' --count 1
+aws ec2 terminate-instances --instance-ids i-0b7a6d9f03a3546b0
+aws ec2 get-console-output --instance-id i-0xxx --latest
+
+# --- S3 - DO ---
+aws s3 ls
+aws s3 ls s3://nexapay-reports-jimbo945839 --recursive
+aws s3 cp hello.txt s3://nexapay-reports-jimbo945839/
+
+# --- VPC - DO (Ex 1 - Custom VPC) ---
+# Console for Ex 1 (learning): VPC nexapay-vpc 10.0.0.0/16, Public Subnet 10.0.1.0/24, Private Subnet 10.0.2.0/24, both us-east-1a
+# CLI equivalents (for later drills):
+aws ec2 create-vpc --cidr-block 10.0.0.0/16 --tag-specifications 'ResourceType=vpc,Tags=[{Key=Name,Value=nexapay-vpc}]'
+aws ec2 create-subnet --vpc-id vpc-0xxx --cidr-block 10.0.1.0/24 --availability-zone us-east-1a --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=nexapay-public-subnet-1a}]'
+aws ec2 create-subnet --vpc-id vpc-0xxx --cidr-block 10.0.2.0/24 --availability-zone us-east-1a --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=nexapay-private-subnet-1a}]'
+
+# --- COST ---
+aws ce get-cost-and-usage --time-period Start=2026-12-01,End=2026-12-13 --granularity MONTHLY --metrics UnblendedCost --group-by Type=DIMENSION,Key=SERVICE
+aws ec2 describe-addresses
