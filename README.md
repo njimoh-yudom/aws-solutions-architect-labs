@@ -78,11 +78,11 @@ aws-solutions-architect-labs/
 | 03-iam / 04-roles | Done - Exercise 4 Done |
 | 03-iam / 05-iam-audit | Done - Exercise 5 Done |
 | 03-iam / 06-iam-cli | Done - Exercise 6 Done - Console + CLI |
-| 04-s3 | Planned |
-| 05-ec2 | Planned |
-| 06-ebs-efs | Planned |
+| 04-s3 | Done - Lab A + Lab B + S3 Exercises Done |
+| 05-ec2 | Done - Exercises 2,3,6,4,5,7,8 Done (Console + CLI) |
+| 06-ebs-efs | Partially Done - EBS Volumes + Snapshots Done (EC2 Ex 5), EFS Planned |
 | 07-databases | Planned |
-| 08-vpc-networking | Planned |
+| 08-vpc-networking | In Progress - VPC Ex 1 Started |
 | 09-route53 | Planned |
 | 10-elb | Planned |
 | 11-monitoring | Planned |
