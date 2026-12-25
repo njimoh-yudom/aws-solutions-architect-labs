@@ -83,7 +83,7 @@ aws-solutions-architect-labs/
 | 06-ebs-efs | Partially Done - EBS Volumes + Snapshots Done (EC2 Ex 5), EFS Planned |
 | 07-databases | Planned |
 | 08-vpc-networking | In Progress - VPC Ex 1 Started |
-| 09-route53 | Planned |
+| 09-route53 | Done |
 | 10-elb | Planned |
 | 11-monitoring | Planned |
 | 12-high-availability-scaling | Planned |
