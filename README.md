@@ -80,13 +80,13 @@ aws-solutions-architect-labs/
 | 03-iam / 06-iam-cli | Done - Exercise 6 Done - Console + CLI |
 | 04-s3 | Done - Lab A + Lab B + S3 Exercises Done |
 | 05-ec2 | Done - Exercises 2,3,6,4,5,7,8 Done (Console + CLI) |
-| 06-ebs-efs | Partially Done - EBS Volumes + Snapshots Done (EC2 Ex 5), EFS Planned |
-| 07-databases | Planned |
-| 08-vpc-networking | In Progress - VPC Ex 1 Started |
+| 06-ebs-efs | Done - EBS Volumes + Snapshots + EFS Done |
+| 07-databases | Done - RDS MySQL Multi-AZ Failover Done |
+| 08-vpc-networking | Done - VPC Exercises 1 to 6 Done |
 | 09-route53 | Done |
-| 10-elb | Planned |
-| 11-monitoring | Planned |
-| 12-high-availability-scaling | Planned |
+| 10-elb | Done - Application Load Balancer Done |
+| 11-monitoring | Done - CloudWatch Alarm + SNS + Dashboard Done |
+| 12-high-availability-scaling | Done - ALB + Auto Scaling Done |
 | 13-decoupling-workflows | Planned |
 | 14-big-data | Planned |
 | 15-serverless | Planned |
